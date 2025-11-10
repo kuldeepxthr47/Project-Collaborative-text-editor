@@ -1,0 +1,245 @@
+Project Title: CollabEdit — Real-time Collaborative Text Editor (MERN + Socket.io)
+Developed By
+
+Kuldeep Kumar (UID: 23BIS70074)
+
+Arshinder Singh (UID: 23BIS70049)
+
+1. Project Overview
+
+CollabEdit is a real-time collaborative text editor developed by Kuldeep Kumar and Arshinder using the MERN stack (MongoDB, Express, React, Node.js) with Socket.io for live synchronization.
+The system allows multiple users to join the same document and edit together in real time. Each user’s changes are instantly reflected for others. It includes document management (create/list/delete), room-based collaboration, autosave, colored cursors, and a responsive React frontend.
+
+2. Objectives
+
+Demonstrate understanding of full-stack web development and real-time communication using Socket.io.
+
+Implement document-based collaboration through isolated rooms.
+
+Build an intuitive and responsive React-based user interface.
+
+Ensure data persistence with MongoDB and autosave functionality.
+
+Handle concurrent editing with cursor tracking and reconnection support.
+
+3. Key Features
+
+Create, open, and manage documents by unique IDs.
+
+Real-time editing updates via Socket.io.
+
+Live user cursors with unique colors and usernames.
+
+Autosave and manual save options.
+
+List and delete documents (individually or all at once).
+
+Simple demo authentication by username.
+
+Clean, responsive interface for desktop browsers.
+
+4. System Architecture
+
+Frontend: React + Quill editor + socket.io-client
+
+Backend: Node.js + Express + Socket.io server for real-time communication
+
+Database: MongoDB for document storage
+
+Real-Time Layer: Socket.io rooms manage per-document synchronization
+
+Autosave Mechanism: Backend periodically stores content in MongoDB
+
+5. Tech Stack
+Layer	Technology
+Frontend	React, React Router, Quill, quill-cursors, socket.io-client, CSS
+Backend	Node.js, Express.js, Socket.io, Mongoose
+Database	MongoDB (local or Atlas)
+Tools Used	VS Code, Nodemon, Postman/Thunder Client
+Optional	Docker & Docker Compose
+6. API Endpoints
+
+Base URL: /api/documents
+
+Method	Endpoint	Description
+GET	/api/documents	List all documents
+POST	/api/documents	Create a new document
+GET	/api/documents/:id	Fetch a document by ID
+DELETE	/api/documents/:id	Delete a specific document
+DELETE	/api/documents	Delete all documents (reset)
+7. Socket.io Events
+Client → Server
+
+join-document — Join document room by ID
+
+send-changes — Send local editor updates
+
+cursor-change — Update user cursor position
+
+save-document — Manual save request
+
+Server → Client
+
+document-content — Send current document content
+
+receive-changes — Broadcast others’ updates
+
+user-cursor — Show other users’ cursors
+
+autosaved — Autosave confirmation
+
+8. Data Model (Mongoose)
+{
+  _id: String,        // Document ID
+  content: String,    // Document text or HTML
+  updatedAt: Date
+}
+
+9. Concurrency Handling
+
+The current version uses whole-document updates for simplicity. Cursor color sharing provides user awareness.
+For advanced conflict resolution, a CRDT (Y.js) or Operational Transformation (ShareDB) can be integrated in future versions.
+
+10. Setup Instructions
+Prerequisites
+
+Node.js (v18 or above)
+
+npm
+
+MongoDB (local or Atlas)
+
+Backend
+cd backend
+npm install
+# Create .env file
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/collabdb
+AUTOSAVE_INTERVAL_MS=2000
+npm run dev
+
+Frontend
+cd frontend
+npm install
+# In frontend/src/socket.js:
+io("http://localhost:5000")
+npm start
+
+
+App runs at http://localhost:3000
+
+11. Demo Steps
+
+Open http://localhost:3000
+
+Create or open a document (e.g., demo1)
+
+Open the same document in another tab/browser
+
+Enter usernames for both tabs to identify cursors
+
+Start typing and observe real-time updates
+
+Use /documents to view, delete, or reset documents
+
+12. Deployment Notes
+
+Use .env for environment variables.
+
+Secure Socket.io connections and enable CORS for specific origins.
+
+Recommended Hosting:
+
+Backend: Render / VPS / Heroku
+
+Frontend: Netlify / Vercel
+
+Database: MongoDB Atlas
+
+Use HTTPS for secure WebSocket communication.
+
+13. Testing
+Manual Testing
+
+Open multiple tabs and check for real-time sync, autosave, and CRUD functions.
+
+Automated Testing (Optional)
+
+Use Jest and Supertest for REST API testing.
+
+Simulate Socket.io events for real-time test scenarios.
+
+14. Security and Validation
+
+The demo uses simple username-based identification.
+For production, future versions can include:
+
+JWT Authentication
+
+Input Validation and Sanitization
+
+XSS Prevention
+
+CORS Restriction and Rate Limiting
+
+15. Future Improvements
+
+Integrate CRDT (Y.js) or ShareDB for efficient merging.
+
+Add active user list and presence tracking.
+
+Introduce revision history and version control.
+
+Role-based permissions (view/edit).
+
+Setup CI/CD pipeline for automated testing and deployment.
+
+16. Project Folder Structure
+collabedit/
+ ├── backend/
+ │   ├── server.js
+ │   ├── socket.js
+ │   ├── models/
+ │   │   └── Document.js
+ │   ├── routes/
+ │   │   └── documentRoutes.js
+ │   ├── package.json
+ │   └── .env
+ ├── frontend/
+ │   ├── src/
+ │   │   ├── App.js
+ │   │   ├── index.js
+ │   │   ├── socket.js
+ │   │   ├── components/
+ │   │   │   └── Editor.js
+ │   │   ├── pages/
+ │   │   │   ├── Home.js
+ │   │   │   ├── DocumentPage.js
+ │   │   │   └── DocumentsList.js
+ │   │   ├── index.css
+ │   │   └── other css files
+ │   └── package.json
+ ├── docker-compose.yml (optional)
+ └── README.md
+
+17. Viva / Grading Discussion Points
+
+Explain room-based isolation for document separation.
+
+Compare autosave vs manual save.
+
+Discuss whole-document sync vs CRDT/OT approaches.
+
+Demonstrate document CRUD operations.
+
+Describe security limitations and future enhancements.
+
+18. Credits
+
+Developed by:
+
+Kuldeep Kumar (UID: 23BIS70074)
+
+Arshinder (UID: 23BIS70049)
+
+Course Project — Real-Time Web Applications
